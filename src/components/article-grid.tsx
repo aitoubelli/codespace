@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { foremAPI } from '@/lib/forem-api'
 import type { ArticleIndex } from '@/types/forem-api'
 import { Button } from '@/components/ui/button'
+import { BackgroundGradient } from '@/components/ui/background-gradient'
 
 type ArticleType = 'latest' | 'popularWeek' | 'popularMonth'
 
@@ -115,12 +116,13 @@ export function ArticleGrid({ type }: ArticleGridProps) {
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {articles.map(article => (
-          <article
+          <BackgroundGradient
             key={article.id}
-            className="border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+            containerClassName="card-container flex flex-col h-full shadow-sm transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2 rounded-3xl"
+            className="flex flex-col h-full p-4 bg-card rounded-3xl"
           >
             {article.cover_image ? (
-              <div className="relative h-48">
+              <div className="relative h-48 rounded-t-lg overflow-hidden">
                 <Image
                   src={article.cover_image}
                   alt={article.title}
@@ -129,14 +131,14 @@ export function ArticleGrid({ type }: ArticleGridProps) {
                 />
               </div>
             ) : (
-              <div className="relative h-48 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+              <div className="relative h-48 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center rounded-t-lg">
                 <span className="text-6xl font-bold text-primary">
                   {article.title.charAt(0).toUpperCase()}
                 </span>
               </div>
             )}
-            <div className="p-4">
-              <h3 className="font-semibold text-lg mb-2 line-clamp-2">
+            <div className="flex flex-col flex-grow">
+              <h3 className="font-semibold text-lg mb-2 line-clamp-3">
                 <Link
                   href={article.url}
                   target="_blank"
@@ -146,7 +148,7 @@ export function ArticleGrid({ type }: ArticleGridProps) {
                   {article.title}
                 </Link>
               </h3>
-              <p className="text-muted-foreground text-sm mb-3 line-clamp-3">
+              <p className="text-muted-foreground text-sm mb-3 line-clamp-4 flex-grow">
                 {article.description}
               </p>
               <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
@@ -180,12 +182,12 @@ export function ArticleGrid({ type }: ArticleGridProps) {
                 href={article.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-md px-3 w-full"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-md px-3 w-full mt-auto"
               >
                 Read More
               </Link>
             </div>
-          </article>
+          </BackgroundGradient>
         ))}
       </div>
       {hasMore && (
