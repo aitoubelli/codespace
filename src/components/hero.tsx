@@ -198,7 +198,7 @@ export function Hero() {
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-2xl md:text-3xl font-bold mb-4 line-clamp-2 hover:text-blue-200 transition-colors">
+                  <h2 className="text-2xl md:text-3xl font-bold mb-4 line-clamp-2 hover:text-blue-200 transition-colors font-headline">
                     <Link
                       href={article.url}
                       target="_blank"
@@ -210,7 +210,7 @@ export function Hero() {
                   </h2>
 
                   {/* Description */}
-                  <p className="text-white/90 mb-6 line-clamp-3 leading-relaxed">
+                  <p className="text-white/90 mb-6 line-clamp-3 leading-relaxed font-body">
                     {article.description}
                   </p>
 
