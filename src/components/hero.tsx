@@ -1,16 +1,33 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import {
+  Navigation,
+  Pagination,
+  Keyboard,
+  EffectCoverflow,
+  Autoplay,
+  HashNavigation,
+} from 'swiper/modules'
+import { ChevronLeft, ChevronRight, Clock, User, Calendar } from 'lucide-react'
 import { foremAPI } from '@/lib/forem-api'
 import type { ArticleIndex } from '@/types/forem-api'
+
+// Import Swiper styles
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
+import 'swiper/css/effect-coverflow'
 
 export function Hero() {
   const [articles, setArticles] = useState<ArticleIndex[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const swiperRef = useRef<any>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const fetchPopularArticles = async () => {
@@ -30,30 +47,6 @@ export function Hero() {
 
     fetchPopularArticles()
   }, [])
-
-  useEffect(() => {
-    if (articles.length > 0) {
-      const interval = setInterval(() => {
-        setCurrentIndex(prevIndex =>
-          prevIndex === articles.length - 1 ? 0 : prevIndex + 1
-        )
-      }, 5000) // Auto-advance every 5 seconds
-
-      return () => clearInterval(interval)
-    }
-  }, [articles.length])
-
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index)
-  }
-
-  const goToPrev = () => {
-    setCurrentIndex(currentIndex === 0 ? articles.length - 1 : currentIndex - 1)
-  }
-
-  const goToNext = () => {
-    setCurrentIndex(currentIndex === articles.length - 1 ? 0 : currentIndex + 1)
-  }
 
   if (loading) {
     return (
@@ -87,122 +80,185 @@ export function Hero() {
     )
   }
 
-  const currentArticle = articles[currentIndex]
-
   return (
     <section className="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20 overflow-hidden">
-      {/* Background Image */}
-      {currentArticle.cover_image && (
-        <div className="absolute inset-0 transition-opacity duration-1000 ease-in-out">
-          <Image
-            src={currentArticle.cover_image}
-            alt={currentArticle.title}
-            fill
-            className="object-cover opacity-20 transition-opacity duration-1000"
-          />
-        </div>
-      )}
-
       <div className="relative container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Article Content */}
-          <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex flex-wrap gap-2 justify-center mb-4 animate-in fade-in slide-in-from-top-2 duration-500 delay-100">
-              {currentArticle.tag_list.slice(0, 3).map((tag, tagIndex) => (
-                <span
-                  key={tag}
-                  className="bg-white/20 text-white px-3 py-1 rounded-full text-sm animate-in fade-in zoom-in-95 duration-300 hover:bg-white/30 transition-all hover:scale-105 cursor-pointer"
-                  style={{ animationDelay: `${200 + tagIndex * 100}ms` }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4 line-clamp-2 animate-in fade-in slide-in-from-left-4 duration-500 delay-200 hover:scale-105 transition-transform">
-              <Link
-                href={currentArticle.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-blue-200 transition-colors duration-300"
-              >
-                {currentArticle.title}
-              </Link>
-            </h1>
-            <p className="text-lg md:text-xl mb-6 max-w-2xl mx-auto line-clamp-3 animate-in fade-in slide-in-from-right-4 duration-500 delay-300">
-              {currentArticle.description}
-            </p>
-            <div className="flex items-center justify-center gap-4 text-sm animate-in fade-in slide-in-from-bottom-2 duration-500 delay-400">
-              <span className="animate-pulse">
-                By {currentArticle.user.name}
-              </span>
-              <span className="animate-pulse delay-100">•</span>
-              <span className="animate-pulse delay-200">
-                {currentArticle.readable_publish_date}
-              </span>
-              <span className="animate-pulse delay-300">•</span>
-              <span className="animate-pulse delay-400">
-                {currentArticle.reading_time_minutes} min read
-              </span>
-            </div>
-          </div>
+        <div className="max-w-6xl mx-auto">
+          {/* Custom Navigation Buttons */}
+          <button
+            className="swiper-button-prev-custom absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 rounded-full p-3 transition-all duration-300 hover:scale-110 backdrop-blur-sm shadow-lg"
+            aria-label="Previous article"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
 
-          {/* Carousel Controls */}
-          <div className="flex items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-500">
-            <button
-              onClick={goToPrev}
-              className="bg-white/20 hover:bg-white/30 rounded-full p-2 transition-all duration-300 hover:scale-110 hover:rotate-12 active:scale-95"
-              aria-label="Previous article"
-            >
-              <svg
-                className="w-6 h-6 transition-transform duration-200 hover:-translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
+          <button
+            className="swiper-button-next-custom absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 rounded-full p-3 transition-all duration-300 hover:scale-110 backdrop-blur-sm shadow-lg"
+            aria-label="Next article"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
 
-            {/* Dots */}
-            <div className="flex gap-2">
-              {articles.slice(0, 5).map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => goToSlide(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 hover:scale-125 ${
-                    index === currentIndex
-                      ? 'bg-white scale-110 shadow-lg'
-                      : 'bg-white/40 hover:bg-white/60'
-                  }`}
-                  aria-label={`Go to article ${index + 1}`}
-                />
-              ))}
+          <Swiper
+            ref={swiperRef}
+            modules={[
+              Navigation,
+              Pagination,
+              Keyboard,
+              EffectCoverflow,
+              Autoplay,
+              HashNavigation,
+            ]}
+            effect="coverflow"
+            coverflowEffect={{
+              rotate: 50,
+              stretch: 0,
+              depth: 100,
+              modifier: 1,
+              slideShadows: true,
+            }}
+            centeredSlides={true}
+            slidesPerView={1.2}
+            spaceBetween={30}
+            navigation={{
+              prevEl: '.swiper-button-prev-custom',
+              nextEl: '.swiper-button-next-custom',
+            }}
+            pagination={{
+              el: '.swiper-pagination-custom',
+              clickable: true,
+              dynamicBullets: true,
+            }}
+            keyboard={{
+              enabled: true,
+            }}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            hashNavigation={{
+              watchState: true,
+            }}
+            autoHeight={true}
+            resistance={true}
+            resistanceRatio={0.85}
+            breakpoints={{
+              640: {
+                slidesPerView: 1.5,
+                spaceBetween: 40,
+              },
+              1024: {
+                slidesPerView: 2,
+                spaceBetween: 50,
+              },
+            }}
+            onProgress={(swiper, progress) => {
+              if (progressBarRef.current) {
+                progressBarRef.current.style.transform = `scaleX(${progress})`
+              }
+            }}
+            className="pb-16"
+          >
+            {articles.map((article, index) => (
+              <SwiperSlide key={article.id} data-hash={`slide-${index}`}>
+                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/20 hover:bg-white/15 transition-all duration-500 transform hover:scale-105">
+                  {/* Cover Image with Parallax */}
+                  <div className="relative h-48 mb-6 rounded-xl overflow-hidden shadow-lg">
+                    {article.cover_image ? (
+                      <>
+                        <Image
+                          src={article.cover_image}
+                          alt={article.title}
+                          fill
+                          className="object-cover transition-transform duration-700 hover:scale-110"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                      </>
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <span className="text-6xl font-bold text-white/90">
+                          {article.title.charAt(0).toUpperCase()}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {article.tag_list.slice(0, 3).map(tag => (
+                      <span
+                        key={tag}
+                        className="bg-white/20 text-white px-3 py-1 rounded-full text-sm font-medium hover:bg-white/30 transition-colors cursor-pointer"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Title */}
+                  <h2 className="text-2xl md:text-3xl font-bold mb-4 line-clamp-2 hover:text-blue-200 transition-colors">
+                    <Link
+                      href={article.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-blue-200 transition-colors"
+                    >
+                      {article.title}
+                    </Link>
+                  </h2>
+
+                  {/* Description */}
+                  <p className="text-white/90 mb-6 line-clamp-3 leading-relaxed">
+                    {article.description}
+                  </p>
+
+                  {/* Author and Meta Info */}
+                  <div className="flex items-center justify-between text-sm text-white/80 mb-6">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
+                        <User className="w-4 h-4" />
+                        <span>{article.user.name}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4" />
+                        <span>{article.readable_publish_date}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-4 h-4" />
+                      <span>{article.reading_time_minutes} min</span>
+                    </div>
+                  </div>
+
+                  {/* Read More CTA */}
+                  <Link
+                    href={article.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-lg"
+                  >
+                    Read More
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          {/* Custom Pagination */}
+          <div className="swiper-pagination-custom flex justify-center mt-8 gap-2"></div>
+
+          {/* Progress Bar */}
+          <div className="mt-8">
+            <div className="bg-white/20 rounded-full h-2 overflow-hidden">
+              <div
+                ref={progressBarRef}
+                className="bg-white h-full rounded-full transition-all duration-500 ease-out origin-left"
+                style={{ transform: 'scaleX(0)' }}
+              ></div>
             </div>
-
-            <button
-              onClick={goToNext}
-              className="bg-white/20 hover:bg-white/30 rounded-full p-2 transition-all duration-300 hover:scale-110 hover:-rotate-12 active:scale-95"
-              aria-label="Next article"
-            >
-              <svg
-                className="w-6 h-6 transition-transform duration-200 hover:translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
           </div>
         </div>
       </div>
