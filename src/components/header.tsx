@@ -99,7 +99,12 @@ export function Header() {
             <span className="sr-only">Reading List</span>
           </Button>
 
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="cursor-pointer"
+          >
             {theme === 'light' ? (
               <Sun className="h-[1.2rem] w-[1.2rem] transition-all" />
             ) : (
@@ -125,7 +130,12 @@ export function Header() {
             <span className="sr-only">Reading List</span>
           </Button>
 
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="cursor-pointer"
+          >
             {theme === 'light' ? (
               <Sun className="h-[1.2rem] w-[1.2rem] transition-all" />
             ) : (

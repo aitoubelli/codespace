@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Bookmark, Copy } from 'lucide-react'
 import { foremAPI } from '@/lib/forem-api'
 import type { ArticleIndex } from '@/types/forem-api'
 import { Button } from '@/components/ui/button'
@@ -21,6 +22,7 @@ export function ArticleGrid({ type }: ArticleGridProps) {
   const [error, setError] = useState<string | null>(null)
   const [page, setPage] = useState(1)
   const [hasMore, setHasMore] = useState(true)
+  const [savedArticles, setSavedArticles] = useState<Set<number>>(new Set())
 
   const fetchArticles = async (pageNum: number, append = false) => {
     try {
@@ -77,6 +79,27 @@ export function ArticleGrid({ type }: ArticleGridProps) {
     await fetchArticles(nextPage, true)
     setPage(nextPage)
     setLoadingMore(false)
+  }
+
+  const handleSave = (id: number) => {
+    setSavedArticles(prev => {
+      const newSet = new Set(prev)
+      if (newSet.has(id)) {
+        newSet.delete(id)
+      } else {
+        newSet.add(id)
+      }
+      return newSet
+    })
+  }
+
+  const handleCopy = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url)
+      alert('Link copied to clipboard!')
+    } catch (err) {
+      console.error('Failed to copy: ', err)
+    }
   }
 
   const ArticleSkeleton = () => (
@@ -178,21 +201,39 @@ export function ArticleGrid({ type }: ArticleGridProps) {
                   </span>
                 ))}
               </div>
-              <Link
-                href={article.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-md px-3 w-full mt-auto"
-              >
-                Read More
-              </Link>
+              <div className="flex gap-2 mt-auto">
+                <Button
+                  onClick={() => handleSave(article.id)}
+                  variant="outline"
+                  size="sm"
+                  className="cursor-pointer flex-1"
+                >
+                  <Bookmark
+                    className={`h-4 w-4 ${
+                      savedArticles.has(article.id) ? 'fill-current' : ''
+                    }`}
+                  />
+                </Button>
+                <Button
+                  onClick={() => handleCopy(article.url)}
+                  variant="outline"
+                  size="sm"
+                  className="cursor-pointer flex-1"
+                >
+                  <Copy className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
           </BackgroundGradient>
         ))}
       </div>
       {hasMore && (
         <div className="text-center mt-8">
-          <Button onClick={loadMore} disabled={loadingMore}>
+          <Button
+            onClick={loadMore}
+            disabled={loadingMore}
+            className="cursor-pointer"
+          >
             {loadingMore ? 'Loading...' : 'Load More'}
           </Button>
         </div>

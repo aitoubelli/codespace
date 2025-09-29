@@ -81,7 +81,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20 overflow-hidden">
+    <section className="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 overflow-hidden">
       <div className="relative container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Custom Navigation Buttons */}
@@ -158,13 +158,13 @@ export function Hero() {
                 progressBarRef.current.style.transform = `scaleX(${progress})`
               }
             }}
-            className="pb-16"
+            className="pb-8"
           >
             {articles.map((article, index) => (
               <SwiperSlide key={article.id} data-hash={`slide-${index}`}>
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-white/20 hover:bg-white/15 transition-all duration-500 transform hover:scale-105">
+                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-2xl border border-white/20 hover:bg-white/15 transition-all duration-500 transform hover:shadow-2xl hover:-translate-y-2">
                   {/* Cover Image with Parallax */}
-                  <div className="relative h-48 mb-6 rounded-xl overflow-hidden shadow-lg">
+                  <div className="relative h-32 mb-4 rounded-xl overflow-hidden shadow-lg">
                     {article.cover_image ? (
                       <>
                         <Image
@@ -248,10 +248,10 @@ export function Hero() {
           </Swiper>
 
           {/* Custom Pagination */}
-          <div className="swiper-pagination-custom flex justify-center mt-8 gap-2"></div>
+          <div className="swiper-pagination-custom flex justify-center mt-4 gap-2"></div>
 
           {/* Progress Bar */}
-          <div className="mt-8">
+          <div className="mt-4">
             <div className="bg-white/20 rounded-full h-2 overflow-hidden">
               <div
                 ref={progressBarRef}
