@@ -45,7 +45,7 @@ export function ArticleGrid() {
           key={article.id}
           className="border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
         >
-          {article.cover_image && (
+          {article.cover_image ? (
             <div className="relative h-48">
               <Image
                 src={article.cover_image}
@@ -54,6 +54,12 @@ export function ArticleGrid() {
                 className="object-cover"
               />
             </div>
+          ) : (
+            <div className="relative h-48 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+              <span className="text-6xl font-bold text-primary">
+                {article.title.charAt(0).toUpperCase()}
+              </span>
+            </div>
           )}
           <div className="p-4">
             <h3 className="font-semibold text-lg mb-2 line-clamp-2">
@@ -61,15 +67,15 @@ export function ArticleGrid() {
                 href={article.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-blue-600"
+                className="hover:text-primary"
               >
                 {article.title}
               </Link>
             </h3>
-            <p className="text-gray-600 text-sm mb-3 line-clamp-3">
+            <p className="text-muted-foreground text-sm mb-3 line-clamp-3">
               {article.description}
             </p>
-            <div className="flex items-center justify-between text-xs text-gray-500">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>{article.user.name}</span>
               <span>{article.readable_publish_date}</span>
             </div>
@@ -77,7 +83,7 @@ export function ArticleGrid() {
               {article.tag_list.slice(0, 3).map(tag => (
                 <span
                   key={tag}
-                  className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs"
+                  className="bg-muted text-muted-foreground px-2 py-1 rounded text-xs"
                 >
                   {tag}
                 </span>
