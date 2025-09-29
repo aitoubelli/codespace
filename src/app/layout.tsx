@@ -34,9 +34,8 @@ export default function RootLayout({
         <ErrorBoundary>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
+            defaultTheme="dark"
+            disableTransitionOnChange={false}
           >
             {children}
           </ThemeProvider>
