@@ -10,14 +10,9 @@ const tabs = [
     content: <ArticleGrid type="latest" />,
   },
   {
-    title: 'Popular This Week',
+    title: 'Popular',
     value: 'popularWeek',
     content: <ArticleGrid type="popularWeek" />,
-  },
-  {
-    title: 'Popular This Month',
-    value: 'popularMonth',
-    content: <ArticleGrid type="popularMonth" />,
   },
 ]
 

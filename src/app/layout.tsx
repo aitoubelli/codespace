@@ -3,6 +3,7 @@ import { Poppins, Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { ErrorBoundary } from '@/components/error-boundary'
+import { Footer } from '@/components/footer'
 
 const poppins = Poppins({
   variable: '--font-headline',
@@ -37,6 +38,7 @@ export default function RootLayout({
             disableTransitionOnChange={false}
           >
             {children}
+            <Footer />
           </ThemeProvider>
         </ErrorBoundary>
       </body>
