@@ -73,31 +73,17 @@ export function Header() {
             Explore
           </Link>
           <Link
-            href="/tags"
+            href="/tutorials"
             className="text-foreground hover:text-primary transition-colors"
           >
-            Tags
+            Tutorials
           </Link>
           <Link
-            href="/about"
+            href="/bookmarks"
             className="text-foreground hover:text-primary transition-colors"
           >
-            About
+            Bookmarks
           </Link>
-
-          {/* Reading List Badge */}
-          <Button variant="ghost" size="icon" className="relative">
-            <Bookmark className="h-5 w-5" />
-            {readingListCount > 0 && (
-              <Badge
-                variant="destructive"
-                className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
-              >
-                {readingListCount}
-              </Badge>
-            )}
-            <span className="sr-only">Reading List</span>
-          </Button>
 
           <Button
             variant="ghost"
@@ -116,20 +102,6 @@ export function Header() {
 
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center space-x-2">
-          {/* Reading List Badge for Mobile */}
-          <Button variant="ghost" size="icon" className="relative">
-            <Bookmark className="h-5 w-5" />
-            {readingListCount > 0 && (
-              <Badge
-                variant="destructive"
-                className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs"
-              >
-                {readingListCount}
-              </Badge>
-            )}
-            <span className="sr-only">Reading List</span>
-          </Button>
-
           <Button
             variant="ghost"
             size="icon"
@@ -182,18 +154,18 @@ export function Header() {
               Explore
             </Link>
             <Link
-              href="/tags"
+              href="/tutorials"
               className="text-foreground hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Tags
+              Tutorials
             </Link>
             <Link
-              href="/about"
+              href="/bookmarks"
               className="text-foreground hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              About
+              Bookmarks
             </Link>
           </nav>
         </div>

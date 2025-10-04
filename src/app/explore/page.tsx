@@ -41,6 +41,7 @@ import { ArticleCard } from '@/components/article-card'
 import { ArticleListItem } from '@/components/article-list-item'
 import { LoadingSkeleton } from '@/components/loading-skeleton'
 import { EmptyState } from '@/components/empty-state'
+import { Header } from '@/components/header'
 import { foremAPI } from '@/lib/forem-api'
 import type { ArticleIndex, ArticlesQuery, Tag } from '@/types/forem-api'
 
@@ -1252,6 +1253,7 @@ export default function ExplorePage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Header />
       {/* Header Section */}
       <div className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-8">
@@ -1329,159 +1331,7 @@ export default function ExplorePage() {
           </div>
         )}
 
-        {!error && (
-          <>
-            {/* Most Popular Tags Section */}
-            <div className="mb-8">
-              <div className="flex items-center gap-2 mb-4">
-                <TrendingUp className="h-5 w-5" />
-                <h2 className="text-2xl font-semibold">Most Popular Tags</h2>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                {popularTags.map(tag => (
-                  <div
-                    key={tag.name}
-                    className="bg-card border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
-                    onClick={() =>
-                      (window.location.href = `/explore?tag=${tag.name}`)
-                    }
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <Hash className="h-4 w-4 text-muted-foreground" />
-                      <Badge variant="secondary" className="text-xs">
-                        {tag.articleCount}
-                      </Badge>
-                    </div>
-                    <h3 className="font-medium text-sm mb-1">{tag.name}</h3>
-                    <p className="text-xs text-muted-foreground line-clamp-2">
-                      {tag.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Categories Grid */}
-            <div className="mb-8">
-              <h2 className="text-2xl font-semibold mb-6">
-                Browse by Category
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {tagCategories.map(category => {
-                  const IconComponent = category.icon
-                  const categoryTags = filteredAndSortedTags
-                    .filter(tag => tag.category === category.name)
-                    .slice(0, 6)
-
-                  return (
-                    <div
-                      key={category.name}
-                      className="bg-card border rounded-lg p-6"
-                    >
-                      <div className="flex items-center gap-3 mb-4">
-                        <div
-                          className={`p-2 rounded-lg ${category.color} text-white`}
-                        >
-                          <IconComponent className="h-5 w-5" />
-                        </div>
-                        <h3 className="text-lg font-semibold">
-                          {category.name}
-                        </h3>
-                      </div>
-
-                      <div className="space-y-2">
-                        {categoryTags.map(tag => (
-                          <div
-                            key={tag.name}
-                            className="flex items-center justify-between p-2 rounded hover:bg-muted/50 cursor-pointer transition-colors"
-                            onClick={() =>
-                              (window.location.href = `/explore?tag=${tag.name}`)
-                            }
-                          >
-                            <span className="text-sm font-medium">
-                              {tag.name}
-                            </span>
-                            <Badge variant="outline" className="text-xs">
-                              {tag.articleCount}
-                            </Badge>
-                          </div>
-                        ))}
-                      </div>
-
-                      {categoryTags.length === 0 && (
-                        <p className="text-sm text-muted-foreground">
-                          No tags found
-                        </p>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* All Tags Grid */}
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-semibold">All Tags</h2>
-                <div className="text-sm text-muted-foreground">
-                  {filteredAndSortedTags.length} tags found
-                </div>
-              </div>
-
-              {loading ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {Array.from({ length: 12 }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="bg-card border rounded-lg p-4 animate-pulse"
-                    >
-                      <div className="h-4 bg-muted rounded mb-2"></div>
-                      <div className="h-3 bg-muted rounded mb-1"></div>
-                      <div className="h-3 bg-muted rounded w-3/4"></div>
-                    </div>
-                  ))}
-                </div>
-              ) : filteredAndSortedTags.length === 0 ? (
-                <EmptyState />
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {filteredAndSortedTags.map(tag => (
-                    <div
-                      key={tag.name}
-                      className="bg-card border rounded-lg p-4 hover:shadow-md transition-all cursor-pointer group"
-                      onClick={() =>
-                        (window.location.href = `/explore?tag=${tag.name}`)
-                      }
-                    >
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="flex items-center gap-2">
-                          <Hash className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                          <h3 className="font-medium text-sm">{tag.name}</h3>
-                        </div>
-                        <Badge
-                          variant="secondary"
-                          className="text-xs group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                        >
-                          {tag.articleCount}
-                        </Badge>
-                      </div>
-
-                      <p className="text-xs text-muted-foreground line-clamp-3 mb-2">
-                        {tag.description}
-                      </p>
-
-                      {tag.category && (
-                        <Badge variant="outline" className="text-xs">
-                          {tag.category}
-                        </Badge>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </>
-        )}
+        {!error && <></>}
       </div>
 
       {/* Back to Top Button */}

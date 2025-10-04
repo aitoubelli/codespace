@@ -17,6 +17,7 @@ export interface ArticleIndex {
   canonical_url: string
   positive_reactions_count: number
   public_reactions_count: number
+  comments_count: number
   created_at: string
   edited_at?: string
   crossposted_at?: string

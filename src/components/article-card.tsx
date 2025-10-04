@@ -23,85 +23,85 @@ export function ArticleCard({ article }: ArticleCardProps) {
   }
 
   return (
-    <BackgroundGradient
-      containerClassName="card-container flex flex-col h-full shadow-sm transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2 rounded-3xl"
-      className="flex flex-col h-full p-4 bg-card rounded-3xl"
-    >
-      {article.cover_image ? (
-        <div className="relative h-48 rounded-t-lg overflow-hidden">
-          <Image
-            src={article.cover_image}
-            alt={article.title}
-            fill
-            className="object-cover"
-          />
-        </div>
-      ) : (
-        <div className="relative h-48 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center rounded-t-lg">
-          <span className="text-6xl font-bold text-primary">
-            {article.title.charAt(0).toUpperCase()}
-          </span>
-        </div>
-      )}
-      <div className="flex flex-col flex-grow">
-        <h3 className="font-semibold text-lg mb-2 line-clamp-3">
-          <Link
-            href={article.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-primary"
-          >
-            {article.title}
-          </Link>
-        </h3>
-        <p className="text-muted-foreground text-sm mb-3 line-clamp-4 flex-grow">
-          {article.description}
-        </p>
-        <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
-          <div className="flex items-center gap-2">
+    <div className="card-container flex flex-col h-full shadow-sm rounded-3xl">
+      <BackgroundGradient className="flex flex-col h-full p-4 bg-card rounded-3xl">
+        {article.cover_image ? (
+          <div className="relative h-48 rounded-t-lg overflow-hidden">
             <Image
-              src={article.user.profile_image}
-              alt={article.user.name}
-              width={20}
-              height={20}
-              className="rounded-full"
+              src={article.cover_image}
+              alt={article.title}
+              fill
+              className="object-cover"
             />
-            <span>{article.user.name}</span>
           </div>
-          <span>{article.readable_publish_date}</span>
-        </div>
-        <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
-          <span>{article.reading_time_minutes} min read</span>
-          <div className="flex items-center gap-1">
-            <Heart className="h-3 w-3" />
-            <span>{article.public_reactions_count}</span>
+        ) : (
+          <div className="relative h-48 bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center rounded-t-lg">
+            <span className="text-6xl font-bold text-primary">
+              {article.title.charAt(0).toUpperCase()}
+            </span>
           </div>
-        </div>
-        <div className="flex flex-wrap gap-1 mb-3">
-          {article.tag_list.slice(0, 3).map(tag => (
-            <Badge
-              key={tag}
-              variant="secondary"
-              className="text-xs cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+        )}
+        <div className="flex flex-col flex-grow">
+          <h3 className="font-semibold text-lg mb-2 line-clamp-3 hover:text-primary">
+            {article.title}
+          </h3>
+          <p className="text-muted-foreground text-sm mb-3 line-clamp-4 flex-grow">
+            {article.description}
+          </p>
+          <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+            <div className="flex items-center gap-2">
+              <Image
+                src={article.user.profile_image}
+                alt={article.user.name}
+                width={20}
+                height={20}
+                className="rounded-full"
+              />
+              <span>{article.user.name}</span>
+            </div>
+            <span>{article.readable_publish_date}</span>
+          </div>
+          <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
+            <span>{article.reading_time_minutes} min read</span>
+            <div className="flex items-center gap-1">
+              <Heart className="h-3 w-3" />
+              <span>{article.public_reactions_count}</span>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-1 mb-3">
+            {article.tag_list.slice(0, 3).map(tag => (
+              <Badge
+                key={tag}
+                variant="secondary"
+                className="text-xs cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                #{tag}
+              </Badge>
+            ))}
+          </div>
+          <div className="flex gap-2 mt-auto">
+            <Button
+              onClick={e => e.stopPropagation()}
+              variant="outline"
+              size="sm"
+              className="cursor-pointer flex-1"
             >
-              #{tag}
-            </Badge>
-          ))}
+              <Bookmark className="h-4 w-4" />
+            </Button>
+            <Button
+              onClick={e => {
+                e.stopPropagation()
+                handleCopy(article.url)
+              }}
+              variant="outline"
+              size="sm"
+              className="cursor-pointer flex-1"
+            >
+              <Copy className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
-        <div className="flex gap-2 mt-auto">
-          <Button variant="outline" size="sm" className="cursor-pointer flex-1">
-            <Bookmark className="h-4 w-4" />
-          </Button>
-          <Button
-            onClick={() => handleCopy(article.url)}
-            variant="outline"
-            size="sm"
-            className="cursor-pointer flex-1"
-          >
-            <Copy className="h-4 w-4" />
-          </Button>
-        </div>
-      </div>
-    </BackgroundGradient>
+      </BackgroundGradient>
+    </div>
   )
 }
