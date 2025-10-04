@@ -67,10 +67,10 @@ export function Header() {
             Home
           </Link>
           <Link
-            href="/explore"
+            href="/articles"
             className="text-foreground hover:text-primary transition-colors"
           >
-            Explore
+            Articles
           </Link>
           <Link
             href="/tutorials"
@@ -147,11 +147,11 @@ export function Header() {
               Home
             </Link>
             <Link
-              href="/explore"
+              href="/articles"
               className="text-foreground hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Explore
+              Articles
             </Link>
             <Link
               href="/tutorials"

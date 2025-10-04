@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import {
   Search,
   Filter,
@@ -69,7 +70,7 @@ interface TagCategory {
   tags: string[]
 }
 
-export default function ExplorePage() {
+export default function ArticlesPage() {
   const [articles, setArticles] = useState<ArticleIndex[]>([])
   const [tags, setTags] = useState<TagWithCount[]>([])
   const [loading, setLoading] = useState(true)
@@ -219,7 +220,7 @@ export default function ExplorePage() {
 
   // Load view preference from localStorage
   useEffect(() => {
-    const savedView = localStorage.getItem('explore-view-mode') as ViewMode
+    const savedView = localStorage.getItem('articles-view-mode') as ViewMode
     if (savedView) {
       setViewMode(savedView)
     }
@@ -228,7 +229,7 @@ export default function ExplorePage() {
   // Save view preference to localStorage
   const handleViewModeChange = (mode: ViewMode) => {
     setViewMode(mode)
-    localStorage.setItem('explore-view-mode', mode)
+    localStorage.setItem('articles-view-mode', mode)
   }
 
   // Handle scroll for back to top button
@@ -1251,15 +1252,41 @@ export default function ExplorePage() {
   // Popular tags
   const popularTags = filteredAndSortedTags.slice(0, 10)
 
+  const pageVariants = {
+    initial: {
+      opacity: 0,
+      x: 20,
+    },
+    in: {
+      opacity: 1,
+      x: 0,
+    },
+    out: {
+      opacity: 0,
+      x: -20,
+    },
+  }
+
+  const pageTransition = {
+    type: 'tween' as const,
+    ease: 'anticipate' as const,
+    duration: 0.4,
+  }
+
   return (
-    <div className="min-h-screen bg-background">
+    <motion.div
+      initial="initial"
+      animate="in"
+      exit="out"
+      variants={pageVariants}
+      transition={pageTransition}
+      className="min-h-screen bg-background"
+    >
       <Header />
       {/* Header Section */}
       <div className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 py-8">
-          <h1 className="text-4xl font-bold mb-2">
-            Explore Topics & Technologies
-          </h1>
+          <h1 className="text-4xl font-bold mb-2">Articles & Topics</h1>
           <p className="text-muted-foreground text-lg">
             Browse articles by programming languages, frameworks, and
             development categories
@@ -1344,6 +1371,6 @@ export default function ExplorePage() {
           <ArrowUp className="h-4 w-4" />
         </Button>
       )}
-    </div>
+    </motion.div>
   )
 }

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import { ArticleDetail } from '@/components/article-detail'
+import { ArticlePageClient } from './client'
 import { foremAPI } from '@/lib/forem-api'
 
 interface ArticlePageProps {
@@ -42,5 +42,5 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const article = response.data
 
-  return <ArticleDetail article={article} />
+  return <ArticlePageClient article={article} />
 }
