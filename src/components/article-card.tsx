@@ -21,7 +21,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
   const handleCopy = async (url: string) => {
     try {
-      await navigator.clipboard.writeText(url)
+      const fullUrl = `${window.location.origin}${url}`
+      await navigator.clipboard.writeText(fullUrl)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch (err) {
@@ -225,7 +226,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
                   onClick={e => {
                     e.stopPropagation()
                     e.preventDefault()
-                    handleCopy(article.url)
+                    handleCopy(`/article/${article.id}`)
                   }}
                   variant={copied ? "default" : "outline"}
                   size="sm"

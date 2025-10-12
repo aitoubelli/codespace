@@ -98,7 +98,8 @@ export function ArticleGrid({ type }: ArticleGridProps) {
 
   const handleCopy = async (articleId: number, url: string) => {
     try {
-      await navigator.clipboard.writeText(url)
+      const fullUrl = `${window.location.origin}/article/${articleId}`
+      await navigator.clipboard.writeText(fullUrl)
       setCopiedArticles(prev => new Set([...prev, articleId]))
       setTimeout(() => {
         setCopiedArticles(prev => {

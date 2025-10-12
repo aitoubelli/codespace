@@ -1,8 +1,9 @@
 'use client'
 
+import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Bookmark, Copy, Heart, Clock } from 'lucide-react'
+import { Bookmark, Copy, Heart, Clock, Share, Twitter, Facebook, Linkedin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import type { ArticleIndex } from '@/types/forem-api'
@@ -12,13 +13,49 @@ interface ArticleListItemProps {
 }
 
 export function ArticleListItem({ article }: ArticleListItemProps) {
+  const [showSocialShare, setShowSocialShare] = React.useState(false)
+
   const handleCopy = async (url: string) => {
     try {
-      await navigator.clipboard.writeText(url)
+      const fullUrl = `${window.location.origin}${url}`
+      await navigator.clipboard.writeText(fullUrl)
       // You could add a toast notification here
     } catch (err) {
       console.error('Failed to copy: ', err)
     }
+  }
+
+  const handleShare = () => {
+    setShowSocialShare(!showSocialShare)
+  }
+
+  const handleSocialShare = (platform: string) => {
+    const url = article.url
+    const text = `Check out this article: ${article.title}`
+
+    let shareUrl = ''
+    switch (platform) {
+      case 'twitter':
+        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+          text
+        )}&url=${encodeURIComponent(url)}`
+        break
+      case 'facebook':
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+          url
+        )}`
+        break
+      case 'linkedin':
+        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+          url
+        )}`
+        break
+      default:
+        navigator.clipboard.writeText(url)
+        return
+    }
+
+    window.open(shareUrl, '_blank', 'width=600,height=400')
   }
 
   return (
@@ -93,7 +130,7 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
           </div>
 
           {/* Actions */}
-          <div className="flex flex-col gap-2 flex-shrink-0">
+          <div className="flex flex-col gap-2 flex-shrink-0" onClick={e => e.stopPropagation()}>
             <Button
               onClick={e => e.stopPropagation()}
               variant="outline"
@@ -102,10 +139,79 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
             >
               <Bookmark className="h-4 w-4" />
             </Button>
+            <div className="relative">
+              {showSocialShare ? (
+                <Button
+                  onClick={e => {
+                    e.stopPropagation()
+                    e.preventDefault()
+                    handleShare()
+                  }}
+                  variant="outline"
+                  size="sm"
+                  className="cursor-pointer"
+                >
+                  <Share className="h-4 w-4" />
+                </Button>
+              ) : (
+                <Button
+                  onClick={e => {
+                    e.stopPropagation()
+                    e.preventDefault()
+                    handleShare()
+                  }}
+                  variant="outline"
+                  size="sm"
+                  className="cursor-pointer"
+                >
+                  <Share className="h-4 w-4" />
+                </Button>
+              )}
+              {showSocialShare && (
+                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-1 bg-background border rounded-lg p-1 shadow-lg z-10 flex gap-1">
+                  <Button
+                    onClick={e => {
+                      e.stopPropagation()
+                      e.preventDefault()
+                      handleSocialShare('twitter')
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer"
+                  >
+                    <Twitter className="h-3 w-3" />
+                  </Button>
+                  <Button
+                    onClick={e => {
+                      e.stopPropagation()
+                      e.preventDefault()
+                      handleSocialShare('facebook')
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer"
+                  >
+                    <Facebook className="h-3 w-3" />
+                  </Button>
+                  <Button
+                    onClick={e => {
+                      e.stopPropagation()
+                      e.preventDefault()
+                      handleSocialShare('linkedin')
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer"
+                  >
+                    <Linkedin className="h-3 w-3" />
+                  </Button>
+                </div>
+              )}
+            </div>
             <Button
               onClick={e => {
                 e.stopPropagation()
-                handleCopy(article.url)
+                handleCopy(`/article/${article.id}`)
               }}
               variant="outline"
               size="sm"
