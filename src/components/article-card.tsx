@@ -3,7 +3,7 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Bookmark, Copy, Heart, Share, Twitter, Facebook, Linkedin, Share2 } from 'lucide-react'
+import { Bookmark, Copy, Heart, Share, Twitter, Facebook, Linkedin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { BackgroundGradient } from '@/components/ui/background-gradient'
@@ -17,6 +17,7 @@ interface ArticleCardProps {
 export function ArticleCard({ article }: ArticleCardProps) {
   const [copied, setCopied] = React.useState(false)
   const [showSocialShare, setShowSocialShare] = React.useState(false)
+  const [isBookmarked, setIsBookmarked] = React.useState(false)
 
   const handleCopy = async (url: string) => {
     try {
@@ -129,12 +130,13 @@ export function ArticleCard({ article }: ArticleCardProps) {
                   onClick={e => {
                     e.stopPropagation()
                     e.preventDefault()
+                    setIsBookmarked(!isBookmarked)
                   }}
                   variant="outline"
                   size="sm"
                   className="cursor-pointer flex-1"
                 >
-                  <Bookmark className="h-4 w-4" />
+                  <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>

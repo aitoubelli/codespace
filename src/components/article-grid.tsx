@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Bookmark, Copy, Share, Heart } from 'lucide-react'
+import { Bookmark, Copy, Share, Heart, Twitter, Facebook, Linkedin } from 'lucide-react'
 import { foremAPI } from '@/lib/forem-api'
 import type { ArticleIndex } from '@/types/forem-api'
 import { Button } from '@/components/ui/button'
@@ -112,21 +112,47 @@ export function ArticleGrid({ type }: ArticleGridProps) {
     }
   }
 
-  const handleShare = async (article: ArticleIndex) => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: article.title,
-          text: article.description,
-          url: article.url,
-        })
-      } catch (err) {
-        console.error('Error sharing:', err)
+  const [showSocialShare, setShowSocialShare] = useState<Set<number>>(new Set())
+
+  const handleShare = async (articleId: number) => {
+    setShowSocialShare(prev => {
+      const newSet = new Set(prev)
+      if (newSet.has(articleId)) {
+        newSet.delete(articleId)
+      } else {
+        newSet.add(articleId)
       }
-    } else {
-      // Fallback to copying the link
-      handleCopy(article.id, article.url)
+      return newSet
+    })
+  }
+
+  const handleSocialShare = (platform: string, article: ArticleIndex) => {
+    const url = article.url
+    const text = `Check out this article: ${article.title}`
+
+    let shareUrl = ''
+    switch (platform) {
+      case 'twitter':
+        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+          text
+        )}&url=${encodeURIComponent(url)}`
+        break
+      case 'facebook':
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+          url
+        )}`
+        break
+      case 'linkedin':
+        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+          url
+        )}`
+        break
+      default:
+        navigator.clipboard.writeText(url)
+        return
     }
+
+    window.open(shareUrl, '_blank', 'width=600,height=400')
   }
 
   const ArticleSkeleton = () => (
@@ -250,25 +276,82 @@ export function ArticleGrid({ type }: ArticleGridProps) {
                         <p>Bookmark</p>
                       </TooltipContent>
                     </Tooltip>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
+                    <div className="relative flex-1">
+                      {showSocialShare.has(article.id) ? (
                         <Button
                           onClick={e => {
                             e.stopPropagation()
                             e.preventDefault()
-                            handleShare(article)
+                            handleShare(article.id)
                           }}
                           variant="outline"
                           size="sm"
-                          className="cursor-pointer flex-1"
+                          className="cursor-pointer w-full"
                         >
                           <Share className="h-4 w-4" />
                         </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Share article</p>
-                      </TooltipContent>
-                    </Tooltip>
+                      ) : (
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              onClick={e => {
+                                e.stopPropagation()
+                                e.preventDefault()
+                                handleShare(article.id)
+                              }}
+                              variant="outline"
+                              size="sm"
+                              className="cursor-pointer w-full"
+                            >
+                              <Share className="h-4 w-4" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>Share article</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      )}
+                      {showSocialShare.has(article.id) && (
+                        <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-1 bg-background border rounded-lg p-1 shadow-lg z-10 flex gap-1">
+                          <Button
+                            onClick={e => {
+                              e.stopPropagation()
+                              e.preventDefault()
+                              handleSocialShare('twitter', article)
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="cursor-pointer"
+                          >
+                            <Twitter className="h-3 w-3" />
+                          </Button>
+                          <Button
+                            onClick={e => {
+                              e.stopPropagation()
+                              e.preventDefault()
+                              handleSocialShare('facebook', article)
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="cursor-pointer"
+                          >
+                            <Facebook className="h-3 w-3" />
+                          </Button>
+                          <Button
+                            onClick={e => {
+                              e.stopPropagation()
+                              e.preventDefault()
+                              handleSocialShare('linkedin', article)
+                            }}
+                            variant="outline"
+                            size="sm"
+                            className="cursor-pointer"
+                          >
+                            <Linkedin className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      )}
+                    </div>
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button
@@ -296,7 +379,7 @@ export function ArticleGrid({ type }: ArticleGridProps) {
             </Link>
           ))}
         </div>
-        {hasMore && (
+        {(hasMore || type === 'popularWeek' || type === 'popularMonth') && (
           <div className="text-center mt-8">
             <Link href="/articles">
               <Button className="cursor-pointer">
