@@ -171,11 +171,15 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-8">
-            {article.tag_list.map(tag => (
-              <Badge key={tag} variant="secondary">
-                #{tag}
-              </Badge>
-            ))}
+            {article.tag_list
+              .split(',')
+              .map(tag => tag.trim())
+              .filter(Boolean)
+              .map(tag => (
+                <Badge key={tag} variant="secondary">
+                  #{tag}
+                </Badge>
+              ))}
           </div>
 
           {/* Article Content */}

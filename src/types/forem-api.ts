@@ -30,9 +30,10 @@ export interface ArticleIndex {
   organization?: SharedOrganization
 }
 
-export interface Article extends ArticleIndex {
+export interface Article extends Omit<ArticleIndex, 'tag_list'> {
   body_html: string
   body_markdown: string
+  tag_list: string
 }
 
 export interface SharedUser {
