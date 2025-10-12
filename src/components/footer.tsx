@@ -1,8 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Github, Twitter, Linkedin, Rss, Mail, ChevronUp } from 'lucide-react'
+import { ChevronUp } from 'lucide-react'
 import Link from 'next/link'
 
 const quickCategories = [
@@ -21,26 +20,13 @@ const quickCategories = [
 ]
 
 const blogResources = [
-  'Documentation',
+  'Podcasts',
   'Tutorials',
-  'Cheat Sheets',
-  'Community Forum',
-  'API Status',
 ]
 
-const socialLinks = [
-  { name: 'GitHub', icon: Github, href: 'https://github.com' },
-  { name: 'Twitter', icon: Twitter, href: 'https://twitter.com' },
-  { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com' },
-  { name: 'Dev.to', icon: Twitter, href: 'https://dev.to' },
-]
 
-const legalLinks = [
-  'Privacy Policy',
-  'Terms of Service',
-  'Code of Conduct',
-  'Cookie Preferences',
-]
+
+
 
 export function Footer() {
   const scrollToTop = () => {
@@ -57,32 +43,31 @@ export function Footer() {
 
       {/* Main footer content */}
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Column 1: Quick Categories */}
           <div>
             <h3 className="text-lg font-semibold mb-6 text-white">
               Explore Topics
             </h3>
-            <div className="space-y-6">
+            <div className="space-y-4">
               {quickCategories.map(category => (
                 <div key={category.title}>
-                  <h4 className="text-sm font-medium text-slate-300 mb-3 uppercase tracking-wide">
+                  <h4 className="text-sm font-medium text-slate-300 mb-2 uppercase tracking-wide">
                     {category.title}
                   </h4>
-                  <ul className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
                     {category.items.map(item => (
-                      <li key={item}>
-                        <Link
-                          href={`/articles?tag=${item
-                            .toLowerCase()
-                            .replace(/\s+/g, '-')}`}
-                          className="text-slate-400 hover:text-white transition-colors duration-200 text-sm"
-                        >
-                          {item}
-                        </Link>
-                      </li>
+                      <Link
+                        key={item}
+                        href={`/articles?tag=${item
+                          .toLowerCase()
+                          .replace(/\s+/g, '-')}`}
+                        className="text-slate-400 hover:text-white transition-colors duration-200 text-sm bg-slate-800 px-2 py-1 rounded"
+                      >
+                        {item}
+                      </Link>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>
@@ -105,94 +90,19 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Connect & Follow */}
+          {/* Column 3: About Me */}
           <div>
-            <h3 className="text-lg font-semibold mb-6 text-white">Connect</h3>
-            <div className="space-y-6">
-              {/* Social Media Icons */}
-              <div>
-                <p className="text-sm text-slate-300 mb-3">Follow us</p>
-                <div className="flex space-x-3">
-                  {socialLinks.map(social => (
-                    <Link
-                      key={social.name}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-slate-400 hover:text-white transition-colors duration-200"
-                      aria-label={social.name}
-                    >
-                      <social.icon size={20} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Newsletter Signup */}
-              <div>
-                <p className="text-sm text-slate-300 mb-3">Stay updated</p>
-                <div className="flex space-x-2">
-                  <Input
-                    type="email"
-                    placeholder="Enter your email"
-                    className="bg-slate-800 border-slate-600 text-white placeholder:text-slate-400 focus:border-slate-500"
-                  />
-                  <Button
-                    size="sm"
-                    className="bg-blue-600 hover:bg-blue-700 text-white"
-                  >
-                    Subscribe
-                  </Button>
-                </div>
-              </div>
-
-              {/* Additional Links */}
-              <div className="space-y-2">
-                <Link
-                  href="/rss"
-                  className="flex items-center space-x-2 text-slate-400 hover:text-white transition-colors duration-200 text-sm"
-                >
-                  <Rss size={16} />
-                  <span>RSS Feed</span>
-                </Link>
-                <Link
-                  href="mailto:contact@blog.com"
-                  className="flex items-center space-x-2 text-slate-400 hover:text-white transition-colors duration-200 text-sm"
-                >
-                  <Mail size={16} />
-                  <span>Contact</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 4: Legal & Info */}
-          <div>
-            <h3 className="text-lg font-semibold mb-6 text-white">Legal</h3>
-            <ul className="space-y-3">
-              {legalLinks.map(link => (
-                <li key={link}>
-                  <Link
-                    href={`/${link.toLowerCase().replace(/\s+/g, '-')}`}
-                    className="text-slate-400 hover:text-white transition-colors duration-200 text-sm"
-                  >
-                    {link}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 pt-6 border-t border-slate-700">
-              <p className="text-xs text-slate-500">
-                Built with{' '}
-                <Link
-                  href="https://developers.forem.com/api"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-white transition-colors duration-200"
-                >
-                  Forem API
-                </Link>
+            <h3 className="text-lg font-semibold mb-6 text-white">About Me</h3>
+            <div className="space-y-4">
+              <p className="text-slate-400 text-sm leading-relaxed">
+                Master 2 Computer Science student in Bordeaux who loves building apps and exploring the world of data and AI
               </p>
+              <Link
+                href="https://aitoubelli.pages.dev"
+                className="text-slate-400 hover:text-white transition-colors duration-200 text-sm underline"
+              >
+                Check out my portfolio
+              </Link>
             </div>
           </div>
         </div>
@@ -203,7 +113,7 @@ export function Footer() {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-sm text-slate-400">
-              © {currentYear} {blogName}. All rights reserved.
+              © 2025 Made with ❤️ by Salah.
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-xs text-slate-500">
