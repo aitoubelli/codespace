@@ -3,7 +3,7 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Bookmark, Copy, Heart, Share } from 'lucide-react'
+import { Bookmark, Copy, Heart, Share, Twitter, Facebook, Linkedin, Share2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { BackgroundGradient } from '@/components/ui/background-gradient'
@@ -16,6 +16,7 @@ interface ArticleCardProps {
 
 export function ArticleCard({ article }: ArticleCardProps) {
   const [copied, setCopied] = React.useState(false)
+  const [showSocialShare, setShowSocialShare] = React.useState(false)
 
   const handleCopy = async (url: string) => {
     try {
@@ -28,27 +29,43 @@ export function ArticleCard({ article }: ArticleCardProps) {
   }
 
   const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: article.title,
-          text: article.description,
-          url: article.url,
-        })
-      } catch (err) {
-        console.error('Error sharing:', err)
-      }
-    } else {
-      // Fallback to copying the link
-      handleCopy(article.url)
+    setShowSocialShare(!showSocialShare)
+  }
+
+  const handleSocialShare = (platform: string) => {
+    const url = article.url
+    const text = `Check out this article: ${article.title}`
+
+    let shareUrl = ''
+    switch (platform) {
+      case 'twitter':
+        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+          text
+        )}&url=${encodeURIComponent(url)}`
+        break
+      case 'facebook':
+        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+          url
+        )}`
+        break
+      case 'linkedin':
+        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+          url
+        )}`
+        break
+      default:
+        navigator.clipboard.writeText(url)
+        return
     }
+
+    window.open(shareUrl, '_blank', 'width=600,height=400')
   }
 
   return (
     <TooltipProvider>
       <Link href={`/article/${article.id}`} className="block">
         <BackgroundGradient
-          containerClassName="card-container flex flex-col h-full shadow-sm transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2 rounded-3xl"
+          containerClassName="card-container flex flex-col h-full shadow-sm transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2 rounded-3xl relative"
           className="flex flex-col h-full p-4 bg-card rounded-3xl"
         >
         {article.cover_image ? (
@@ -124,8 +141,8 @@ export function ArticleCard({ article }: ArticleCardProps) {
                 <p>Bookmark</p>
               </TooltipContent>
             </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
+            <div className="relative flex-1">
+              {showSocialShare ? (
                 <Button
                   onClick={e => {
                     e.stopPropagation()
@@ -134,36 +151,93 @@ export function ArticleCard({ article }: ArticleCardProps) {
                   }}
                   variant="outline"
                   size="sm"
-                  className="cursor-pointer flex-1"
+                  className="cursor-pointer w-full"
                 >
                   <Share className="h-4 w-4" />
                 </Button>
+              ) : (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      onClick={e => {
+                        e.stopPropagation()
+                        e.preventDefault()
+                        handleShare()
+                      }}
+                      variant="outline"
+                      size="sm"
+                      className="cursor-pointer w-full"
+                    >
+                      <Share className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Share article</p>
+                  </TooltipContent>
+                </Tooltip>
+              )}
+              {showSocialShare && (
+                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-1 bg-background border rounded-lg p-1 shadow-lg z-10 flex gap-1">
+                  <Button
+                    onClick={e => {
+                      e.stopPropagation()
+                      e.preventDefault()
+                      handleSocialShare('twitter')
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer"
+                  >
+                    <Twitter className="h-3 w-3" />
+                  </Button>
+                  <Button
+                    onClick={e => {
+                      e.stopPropagation()
+                      e.preventDefault()
+                      handleSocialShare('facebook')
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer"
+                  >
+                    <Facebook className="h-3 w-3" />
+                  </Button>
+                  <Button
+                    onClick={e => {
+                      e.stopPropagation()
+                      e.preventDefault()
+                      handleSocialShare('linkedin')
+                    }}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer"
+                  >
+                    <Linkedin className="h-3 w-3" />
+                  </Button>
+                </div>
+              )}
+            </div>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  onClick={e => {
+                    e.stopPropagation()
+                    e.preventDefault()
+                    handleCopy(article.url)
+                  }}
+                  variant={copied ? "default" : "outline"}
+                  size="sm"
+                  className={`cursor-pointer flex-1 transition-colors duration-300 ${
+                    copied ? 'bg-green-600 hover:bg-green-700 text-white' : ''
+                  }`}
+                >
+                  <Copy className="h-4 w-4" />
+                </Button>
               </TooltipTrigger>
               <TooltipContent>
-                <p>Share article</p>
+                <p>{copied ? 'Copied!' : 'Copy link'}</p>
               </TooltipContent>
             </Tooltip>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          onClick={e => {
-                            e.stopPropagation()
-                            e.preventDefault()
-                            handleCopy(article.url)
-                          }}
-                          variant={copied ? "default" : "outline"}
-                          size="sm"
-                          className={`cursor-pointer flex-1 transition-colors duration-300 ${
-                            copied ? 'bg-green-600 hover:bg-green-700 text-white' : ''
-                          }`}
-                        >
-                          <Copy className="h-4 w-4" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{copied ? 'Copied!' : 'Copy link'}</p>
-                      </TooltipContent>
-                    </Tooltip>
           </div>
         </div>
       </BackgroundGradient>
