@@ -229,13 +229,11 @@ export function ArticleGrid({ type }: ArticleGridProps) {
       </div>
       {hasMore && (
         <div className="text-center mt-8">
-          <Button
-            onClick={loadMore}
-            disabled={loadingMore}
-            className="cursor-pointer"
-          >
-            {loadingMore ? 'Loading...' : 'Load More'}
-          </Button>
+          <Link href="/articles">
+            <Button className="cursor-pointer">
+              View All Articles
+            </Button>
+          </Link>
         </div>
       )}
     </>

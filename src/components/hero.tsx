@@ -138,7 +138,7 @@ export function Hero() {
               pauseOnMouseEnter: true,
             }}
             hashNavigation={{
-              watchState: true,
+              watchState: false,
             }}
             autoHeight={true}
             resistance={true}
@@ -200,9 +200,7 @@ export function Hero() {
                   {/* Title */}
                   <h2 className="text-2xl md:text-3xl font-bold mb-4 line-clamp-2 hover:text-blue-200 transition-colors font-headline">
                     <Link
-                      href={article.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={`/article/${article.id}`}
                       className="hover:text-blue-200 transition-colors"
                     >
                       {article.title}
@@ -234,9 +232,7 @@ export function Hero() {
 
                   {/* Read More CTA */}
                   <Link
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`/article/${article.id}`}
                     className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-lg"
                   >
                     Read More
