@@ -23,8 +23,11 @@ export function ArticleCard({ article }: ArticleCardProps) {
   }
 
   return (
-    <div className="card-container flex flex-col h-full shadow-sm rounded-3xl">
-      <BackgroundGradient className="flex flex-col h-full p-4 bg-card rounded-3xl">
+    <Link href={`/article/${article.id}`} className="block">
+      <BackgroundGradient
+        containerClassName="card-container flex flex-col h-full shadow-sm transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2 rounded-3xl"
+        className="flex flex-col h-full p-4 bg-card rounded-3xl"
+      >
         {article.cover_image ? (
           <div className="relative h-48 rounded-t-lg overflow-hidden">
             <Image
@@ -102,6 +105,6 @@ export function ArticleCard({ article }: ArticleCardProps) {
           </div>
         </div>
       </BackgroundGradient>
-    </div>
+    </Link>
   )
 }

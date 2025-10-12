@@ -22,7 +22,8 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
   }
 
   return (
-    <article className="flex gap-6 p-6 border rounded-lg bg-card hover:shadow-md transition-shadow">
+    <Link href={`/article/${article.id}`} className="block">
+      <article className="flex gap-6 p-6 border rounded-lg bg-card transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2">
       {/* Thumbnail */}
       <div className="flex-shrink-0">
         {article.cover_image ? (
@@ -47,15 +48,8 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
       <div className="flex-grow min-w-0">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-grow min-w-0">
-            <h3 className="font-semibold text-xl mb-2 line-clamp-2">
-              <Link
-                href={article.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary"
-              >
-                {article.title}
-              </Link>
+            <h3 className="font-semibold text-xl mb-2 line-clamp-2 hover:text-primary">
+              {article.title}
             </h3>
             <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
               {article.description}
@@ -100,11 +94,19 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
 
           {/* Actions */}
           <div className="flex flex-col gap-2 flex-shrink-0">
-            <Button variant="outline" size="sm" className="cursor-pointer">
+            <Button
+              onClick={e => e.stopPropagation()}
+              variant="outline"
+              size="sm"
+              className="cursor-pointer"
+            >
               <Bookmark className="h-4 w-4" />
             </Button>
             <Button
-              onClick={() => handleCopy(article.url)}
+              onClick={e => {
+                e.stopPropagation()
+                handleCopy(article.url)
+              }}
               variant="outline"
               size="sm"
               className="cursor-pointer"
@@ -115,5 +117,6 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
         </div>
       </div>
     </article>
+    </Link>
   )
 }

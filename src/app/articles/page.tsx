@@ -11,6 +11,7 @@ import {
   Hash,
   TrendingUp,
   Clock,
+  MessageSquare,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -31,7 +32,7 @@ import { foremAPI } from '@/lib/forem-api'
 import type { ArticleIndex, ArticlesQuery } from '@/types/forem-api'
 
 type ViewMode = 'grid' | 'list'
-type SortOption = 'popular' | 'latest'
+type SortOption = 'popular' | 'latest' | 'most_comments'
 
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<ArticleIndex[]>([])
@@ -74,7 +75,11 @@ export default function ArticlesPage() {
     if (response.error) {
       setError(response.error)
     } else if (response.data) {
-      setArticles(prev => (reset ? response.data! : [...prev, ...response.data!]))
+      let sortedData = response.data!
+      if (sortBy === 'most_comments') {
+        sortedData = [...response.data!].sort((a, b) => b.comments_count - a.comments_count)
+      }
+      setArticles(prev => (reset ? sortedData : [...prev, ...sortedData]))
       setHasMore(response.data.length > 0)
       if (reset) setPage(2)
       else setPage(prev => prev + 1)
@@ -192,6 +197,12 @@ export default function ArticlesPage() {
                   <div className="flex items-center">
                     <Clock className="mr-2 h-4 w-4" />
                     Latest
+                  </div>
+                </SelectItem>
+                <SelectItem value="most_comments">
+                  <div className="flex items-center">
+                    <MessageSquare className="mr-2 h-4 w-4" />
+                    Most Comments
                   </div>
                 </SelectItem>
               </SelectContent>
