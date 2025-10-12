@@ -8,6 +8,7 @@ import type {
   ArticlesQuery,
   CommentsQuery,
   ApiResponse,
+  PodcastEpisode,
 } from '../types/forem-api'
 
 const FOREM_API_URL =
@@ -155,6 +156,37 @@ class ForemAPI {
   async getCommentById(id: number): Promise<ApiResponse<Comment>> {
     const url = `${FOREM_API_URL}/comments/${id}`
     return this.fetchWithErrorHandling<Comment>(url)
+  }
+
+  /**
+   * Get articles with videos (tutorials)
+   */
+  async getVideoArticles(
+    page = 1,
+    perPage = 30
+  ): Promise<ApiResponse<ArticleIndex[]>> {
+    const url = `${FOREM_API_URL}/videos?page=${page}&per_page=${perPage}`
+    return this.fetchWithErrorHandling<ArticleIndex[]>(url)
+  }
+
+  /**
+   * Get podcast episodes
+   */
+  async getPodcastEpisodes(
+    page = 1,
+    perPage = 30,
+    username?: string
+  ): Promise<ApiResponse<PodcastEpisode[]>> {
+    const params = new URLSearchParams({
+      page: page.toString(),
+      per_page: perPage.toString(),
+    })
+    if (username) {
+      params.append('username', username)
+    }
+
+    const url = `${FOREM_API_URL}/podcast_episodes?${params.toString()}`
+    return this.fetchWithErrorHandling<PodcastEpisode[]>(url)
   }
 }
 

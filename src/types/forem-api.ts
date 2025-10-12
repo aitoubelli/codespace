@@ -128,3 +128,23 @@ export interface CommentsQuery {
   a_id?: string
   p_id?: string
 }
+
+export interface PodcastEpisode {
+  type_of: string
+  id: number
+  path: string
+  title: string
+  description: string
+  image_url: string
+  podcast: Podcast
+  status: string
+  published_at: string
+  created_at: string
+  updated_at: string
+}
+
+export interface Podcast {
+  title: string
+  slug: string
+  image_url: string
+}
