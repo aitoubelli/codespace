@@ -1,11 +1,13 @@
 'use client'
 
+import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Bookmark, Copy, Heart } from 'lucide-react'
+import { Bookmark, Copy, Heart, Share } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { BackgroundGradient } from '@/components/ui/background-gradient'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ArticleIndex } from '@/types/forem-api'
 
 interface ArticleCardProps {
@@ -13,21 +15,42 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article }: ArticleCardProps) {
+  const [copied, setCopied] = React.useState(false)
+
   const handleCopy = async (url: string) => {
     try {
       await navigator.clipboard.writeText(url)
-      // You could add a toast notification here
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch (err) {
       console.error('Failed to copy: ', err)
     }
   }
 
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: article.title,
+          text: article.description,
+          url: article.url,
+        })
+      } catch (err) {
+        console.error('Error sharing:', err)
+      }
+    } else {
+      // Fallback to copying the link
+      handleCopy(article.url)
+    }
+  }
+
   return (
-    <Link href={`/article/${article.id}`} className="block">
-      <BackgroundGradient
-        containerClassName="card-container flex flex-col h-full shadow-sm transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2 rounded-3xl"
-        className="flex flex-col h-full p-4 bg-card rounded-3xl"
-      >
+    <TooltipProvider>
+      <Link href={`/article/${article.id}`} className="block">
+        <BackgroundGradient
+          containerClassName="card-container flex flex-col h-full shadow-sm transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2 rounded-3xl"
+          className="flex flex-col h-full p-4 bg-card rounded-3xl"
+        >
         {article.cover_image ? (
           <div className="relative h-48 rounded-t-lg overflow-hidden">
             <Image
@@ -83,28 +106,68 @@ export function ArticleCard({ article }: ArticleCardProps) {
             ))}
           </div>
           <div className="flex gap-2 mt-auto">
-            <Button
-              onClick={e => e.stopPropagation()}
-              variant="outline"
-              size="sm"
-              className="cursor-pointer flex-1"
-            >
-              <Bookmark className="h-4 w-4" />
-            </Button>
-            <Button
-              onClick={e => {
-                e.stopPropagation()
-                handleCopy(article.url)
-              }}
-              variant="outline"
-              size="sm"
-              className="cursor-pointer flex-1"
-            >
-              <Copy className="h-4 w-4" />
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  onClick={e => {
+                    e.stopPropagation()
+                    e.preventDefault()
+                  }}
+                  variant="outline"
+                  size="sm"
+                  className="cursor-pointer flex-1"
+                >
+                  <Bookmark className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Bookmark</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  onClick={e => {
+                    e.stopPropagation()
+                    e.preventDefault()
+                    handleShare()
+                  }}
+                  variant="outline"
+                  size="sm"
+                  className="cursor-pointer flex-1"
+                >
+                  <Share className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Share article</p>
+              </TooltipContent>
+            </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          onClick={e => {
+                            e.stopPropagation()
+                            e.preventDefault()
+                            handleCopy(article.url)
+                          }}
+                          variant={copied ? "default" : "outline"}
+                          size="sm"
+                          className={`cursor-pointer flex-1 transition-colors duration-300 ${
+                            copied ? 'bg-green-600 hover:bg-green-700 text-white' : ''
+                          }`}
+                        >
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{copied ? 'Copied!' : 'Copy link'}</p>
+                      </TooltipContent>
+                    </Tooltip>
           </div>
         </div>
       </BackgroundGradient>
     </Link>
+    </TooltipProvider>
   )
 }
