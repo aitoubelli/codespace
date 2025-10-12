@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import {
   Search,
   Grid,
@@ -35,6 +37,7 @@ type ViewMode = 'grid' | 'list'
 type SortOption = 'popular' | 'latest' | 'most_comments'
 
 export default function ArticlesPage() {
+  const searchParams = useSearchParams()
   const [articles, setArticles] = useState<ArticleIndex[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -114,6 +117,14 @@ export default function ArticlesPage() {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Read tag from URL params
+  useEffect(() => {
+    const tag = searchParams.get('tag')
+    if (tag) {
+      setSearchQuery(tag)
+    }
+  }, [searchParams])
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -225,6 +236,33 @@ export default function ArticlesPage() {
                 <List className="h-4 w-4" />
               </Button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Filter Tags */}
+      <div className="border-b bg-background/50">
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-medium text-muted-foreground mr-2">
+              Popular tags:
+            </span>
+            {['ai', 'ux', 'nextjs', 'security', 'react', 'javascript'].map((tag) => (
+              <Badge
+                key={tag}
+                variant={searchQuery === tag ? 'default' : 'secondary'}
+                className="text-white cursor-pointer hover:bg-primary/80 transition-colors"
+                onClick={() => setSearchQuery(tag)}
+              >
+                {tag}
+              </Badge>
+            ))}
+            <Link
+              href="/tags"
+              className="text-sm text-primary hover:text-primary/80 underline ml-4"
+            >
+              View all tags
+            </Link>
           </div>
         </div>
       </div>

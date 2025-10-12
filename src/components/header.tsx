@@ -85,6 +85,12 @@ export function Header() {
             Podcasts
           </Link>
           <Link
+            href="/tags"
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            Tags
+          </Link>
+          <Link
             href="/bookmarks"
             className="text-foreground hover:text-primary transition-colors"
           >
@@ -172,6 +178,13 @@ export function Header() {
               onClick={() => setIsMenuOpen(false)}
             >
               Podcasts
+            </Link>
+            <Link
+              href="/tags"
+              className="text-foreground hover:text-primary transition-colors"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Tags
             </Link>
             <Link
               href="/bookmarks"

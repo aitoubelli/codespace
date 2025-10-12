@@ -188,7 +188,7 @@ export function ArticleGrid({ type }: ArticleGridProps) {
                   {article.tag_list.slice(0, 3).map(tag => (
                     <span
                       key={tag}
-                      className="bg-muted text-muted-foreground px-2 py-1 rounded text-xs cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+                      className="bg-muted text-white px-2 py-1 rounded text-xs cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
                     >
                       #{tag}
                     </span>

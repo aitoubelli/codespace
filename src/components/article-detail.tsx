@@ -176,7 +176,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
               .map(tag => tag.trim())
               .filter(Boolean)
               .map(tag => (
-                <Badge key={tag} variant="secondary">
+                <Badge key={tag} variant="secondary" className="text-white">
                   #{tag}
                 </Badge>
               ))}
