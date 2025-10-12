@@ -23,7 +23,7 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
 
   return (
     <Link href={`/article/${article.id}`} className="block">
-      <article className="flex gap-6 p-6 border rounded-lg bg-card transition-all duration-300 cursor-pointer hover:scale-105 hover:-translate-y-2">
+      <article className="flex gap-6 p-6 border rounded-lg bg-card transition-all duration-300 cursor-pointer hover:scale-[1.02] hover:-translate-y-1">
       {/* Thumbnail */}
       <div className="flex-shrink-0">
         {article.cover_image ? (

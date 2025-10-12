@@ -94,7 +94,7 @@ export function Header() {
             href="/bookmarks"
             className="text-foreground hover:text-primary transition-colors"
           >
-            Bookmarks
+            <Bookmark className="h-5 w-5" />
           </Link>
 
           <Button
@@ -188,9 +188,10 @@ export function Header() {
             </Link>
             <Link
               href="/bookmarks"
-              className="text-foreground hover:text-primary transition-colors"
+              className="text-foreground hover:text-primary transition-colors flex items-center"
               onClick={() => setIsMenuOpen(false)}
             >
+              <Bookmark className="h-5 w-5 mr-2" />
               Bookmarks
             </Link>
           </nav>
