@@ -34,7 +34,7 @@ export function Footer() {
   }
 
   const currentYear = new Date().getFullYear()
-  const blogName = process.env.NEXT_PUBLIC_APP_NAME || 'Modern Blog'
+  const blogName = process.env.NEXT_PUBLIC_APP_NAME || 'Code Space'
 
   return (
     <footer className="bg-gradient-to-b from-slate-900 to-black text-white">

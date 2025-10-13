@@ -17,6 +17,7 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [readingListCount, setReadingListCount] = useState(0)
+  const [mounted, setMounted] = useState(false)
 
   const toggleTheme = () => {
     setTheme(theme === 'dark' ? 'light' : 'dark')
@@ -53,6 +54,11 @@ export function Header() {
     }
   }, [])
 
+  // Handle hydration
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
   return (
     <TooltipProvider>
       <header
@@ -68,7 +74,7 @@ export function Header() {
             href="/"
             className="text-2xl font-bold hover:text-primary transition-colors"
           >
-            Modern Blog
+            Code Space
           </Link>
 
           {/* Search Bar - Center */}
@@ -140,6 +146,26 @@ export function Header() {
               </TooltipContent>
             </Tooltip>
 
+            {mounted && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={toggleTheme}
+                className="cursor-pointer"
+              >
+                {theme === 'light' ? (
+                  <Sun className="h-[1.2rem] w-[1.2rem] transition-all" />
+                ) : (
+                  <Moon className="h-[1.2rem] w-[1.2rem] transition-all" />
+                )}
+                <span className="sr-only">Toggle theme</span>
+              </Button>
+            )}
+          </nav>
+
+        {/* Mobile Menu Button */}
+        <div className="md:hidden flex items-center space-x-2">
+          {mounted && (
             <Button
               variant="ghost"
               size="icon"
@@ -153,23 +179,7 @@ export function Header() {
               )}
               <span className="sr-only">Toggle theme</span>
             </Button>
-          </nav>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center space-x-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            className="cursor-pointer"
-          >
-            {theme === 'light' ? (
-              <Sun className="h-[1.2rem] w-[1.2rem] transition-all" />
-            ) : (
-              <Moon className="h-[1.2rem] w-[1.2rem] transition-all" />
-            )}
-            <span className="sr-only">Toggle theme</span>
-          </Button>
+          )}
           <Button
             variant="ghost"
             size="icon"

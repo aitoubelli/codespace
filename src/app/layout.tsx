@@ -1,13 +1,12 @@
-'use client'
-
 import type { Metadata } from 'next'
 import { Poppins, Inter } from 'next/font/google'
-import { AnimatePresence } from 'framer-motion'
-import { usePathname } from 'next/navigation'
 import './globals.css'
-import { ThemeProvider } from '@/components/providers/theme-provider'
-import { ErrorBoundary } from '@/components/error-boundary'
-import { Footer } from '@/components/footer'
+import { ClientLayout } from './client-layout.tsx'
+
+export const metadata: Metadata = {
+  title: 'Code Space',
+  description: 'A modern platform for developers to share knowledge and connect',
+}
 
 const poppins = Poppins({
   variable: '--font-headline',
@@ -25,23 +24,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const pathname = usePathname()
-
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.variable} ${inter.variable} antialiased`}>
-        <ErrorBoundary>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            disableTransitionOnChange={true}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <div key={pathname}>{children}</div>
-            </AnimatePresence>
-            <Footer />
-          </ThemeProvider>
-        </ErrorBoundary>
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   )
