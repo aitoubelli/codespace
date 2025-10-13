@@ -247,7 +247,7 @@ export function ArticleGrid({ type }: ArticleGridProps) {
                       <Badge
                         key={tag}
                         variant="secondary"
-                        className="text-xs text-white cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+                        className="text-xs cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
                       >
                         #{tag}
                       </Badge>

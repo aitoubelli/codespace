@@ -34,7 +34,7 @@ export default function RootLayout({
           <ThemeProvider
             attribute="class"
             defaultTheme="dark"
-            disableTransitionOnChange={false}
+            disableTransitionOnChange={true}
           >
             <AnimatePresence mode="wait" initial={false}>
               <div key={pathname}>{children}</div>

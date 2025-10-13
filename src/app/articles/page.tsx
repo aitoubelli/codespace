@@ -251,7 +251,7 @@ export default function ArticlesPage() {
               <Badge
                 key={tag}
                 variant={searchQuery === tag ? 'default' : 'secondary'}
-                className="text-white cursor-pointer hover:bg-primary/80 transition-colors"
+                className="cursor-pointer hover:bg-primary/80 transition-colors"
                 onClick={() => setSearchQuery(tag)}
               >
                 {tag}

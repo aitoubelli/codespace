@@ -14,6 +14,8 @@ interface ArticleListItemProps {
 
 export function ArticleListItem({ article }: ArticleListItemProps) {
   const [showSocialShare, setShowSocialShare] = React.useState(false)
+  const [copied, setCopied] = React.useState(false)
+  const [isBookmarked, setIsBookmarked] = React.useState(false)
 
   const handleCopy = async (url: string) => {
     try {
@@ -121,7 +123,7 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
                 <Badge
                   key={tag}
                   variant="secondary"
-                  className="text-xs text-white cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+                  className="text-xs cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
                   #{tag}
                 </Badge>
@@ -132,12 +134,16 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
           {/* Actions */}
           <div className="flex flex-col gap-2 flex-shrink-0" onClick={e => e.stopPropagation()}>
             <Button
-              onClick={e => e.stopPropagation()}
+              onClick={e => {
+                e.stopPropagation()
+                e.preventDefault()
+                setIsBookmarked(!isBookmarked)
+              }}
               variant="outline"
               size="sm"
               className="cursor-pointer"
             >
-              <Bookmark className="h-4 w-4" />
+              <Bookmark className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />
             </Button>
             <div className="relative">
               {showSocialShare ? (
@@ -211,11 +217,16 @@ export function ArticleListItem({ article }: ArticleListItemProps) {
             <Button
               onClick={e => {
                 e.stopPropagation()
+                e.preventDefault()
                 handleCopy(`/article/${article.id}`)
+                setCopied(true)
+                setTimeout(() => setCopied(false), 2000)
               }}
-              variant="outline"
+              variant={copied ? "default" : "outline"}
               size="sm"
-              className="cursor-pointer"
+              className={`cursor-pointer transition-colors duration-300 ${
+                copied ? 'bg-green-600 hover:bg-green-700 text-white' : ''
+              }`}
             >
               <Copy className="h-4 w-4" />
             </Button>

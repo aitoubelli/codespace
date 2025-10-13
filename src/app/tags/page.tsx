@@ -121,12 +121,11 @@ export default function TagsPage() {
                 <Badge
                   key={tag.id}
                   variant="outline"
-                  className="h-12 flex items-center justify-center cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors text-sm font-medium"
+                  className="h-12 flex items-center justify-center cursor-pointer transition-colors text-sm font-medium"
                   onClick={() => handleTagClick(tag.name)}
                   style={{
                     backgroundColor: tag.bg_color_hex ? `${tag.bg_color_hex}20` : undefined,
                     borderColor: tag.bg_color_hex || undefined,
-                    color: 'white',
                   }}
                 >
                   <Hash className="h-3 w-3 mr-1" />
