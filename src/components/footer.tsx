@@ -95,7 +95,7 @@ export function Footer() {
             <h3 className="text-lg font-semibold mb-6 text-white">About Me</h3>
             <div className="space-y-4">
               <p className="text-slate-400 text-sm leading-relaxed">
-                Master 2 Computer Science student in Bordeaux who loves building apps and exploring the world of data and AI
+                Master 2 Computer Science student in Bordeaux who loves building apps and exploring the world of AI
               </p>
               <Link
                 href="https://aitoubelli.pages.dev"
