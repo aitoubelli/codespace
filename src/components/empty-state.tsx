@@ -11,7 +11,8 @@ export function EmptyState() {
       </div>
       <h3 className="text-xl font-semibold mb-2">No articles found</h3>
       <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-        We couldn't find any articles matching your search criteria. Try
+        {"We couldn't find any articles matching your search criteria. Try"}
+        <br />
         adjusting your filters or search terms.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">

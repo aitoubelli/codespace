@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
@@ -36,7 +36,7 @@ import type { ArticleIndex, ArticlesQuery } from '@/types/forem-api'
 type ViewMode = 'grid' | 'list'
 type SortOption = 'popular' | 'latest' | 'most_comments'
 
-export default function ArticlesPage() {
+function ArticlesPageContent() {
   const searchParams = useSearchParams()
   const [articles, setArticles] = useState<ArticleIndex[]>([])
   const [loading, setLoading] = useState(true)
@@ -317,5 +317,13 @@ export default function ArticlesPage() {
         </Button>
       )}
     </motion.div>
+  )
+}
+
+export default function ArticlesPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background"><div className="container mx-auto px-4 py-8"><div className="text-center">Loading articles...</div></div></div>}>
+      <ArticlesPageContent />
+    </Suspense>
   )
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Swiper, SwiperSlide } from 'swiper/react'
+import type { SwiperRef } from 'swiper/react'
 import {
   Navigation,
   Pagination,
@@ -26,7 +27,7 @@ export function Hero() {
   const [articles, setArticles] = useState<ArticleIndex[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const swiperRef = useRef<any>(null)
+  const swiperRef = useRef<SwiperRef | null>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
