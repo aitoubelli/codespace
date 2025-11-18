@@ -159,13 +159,13 @@ class ForemAPI {
   }
 
   /**
-   * Get articles with videos (tutorials)
+   * Get tutorial articles (videos and tutorials)
    */
-  async getVideoArticles(
+  async getTutorialArticles(
     page = 1,
     perPage = 30
   ): Promise<ApiResponse<ArticleIndex[]>> {
-    const url = `${FOREM_API_URL}/videos?page=${page}&per_page=${perPage}`
+    const url = `${FOREM_API_URL}/articles?tag=tutorial&page=${page}&per_page=${perPage}`
     return this.fetchWithErrorHandling<ArticleIndex[]>(url)
   }
 

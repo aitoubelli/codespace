@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Footer } from '@/components/footer'
+import { DevelopmentBanner } from '@/components/ui/development-banner'
 
 export function ClientLayout({
   children,
@@ -15,6 +16,7 @@ export function ClientLayout({
 
   return (
     <ErrorBoundary>
+      <DevelopmentBanner />
       <ThemeProvider
         attribute="class"
         defaultTheme="dark"

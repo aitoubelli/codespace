@@ -36,7 +36,7 @@ export default function TutorialsPage() {
     setLoading(true)
     setError(null)
 
-    const response = await foremAPI.getVideoArticles(
+    const response = await foremAPI.getTutorialArticles(
       reset ? 1 : page,
       20
     )
